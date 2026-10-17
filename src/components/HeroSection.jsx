@@ -208,33 +208,30 @@ export function HeroSection() {
 
         </div>
 
-        {/* Right Column (Circular Profile Portrait Frame) */}
+        {/* Right Column (Original Photo, No Box) */}
         <div className="hero-right">
           <div className="hero-image-wrapper">
-            <div className="hero-circle-bg" />
-            <div className="hero-img-box">
-              <img
-                src="/profile.png"
-                alt="Abhishek Yadav Portrait"
-                className="hero-portrait-img"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.style.display = "none";
-                  e.target.nextSibling.style.display = "flex";
-                }}
-              />
-              <div
-                style={{
-                  display: "none",
-                  flexDirection: "column",
-                  alignItems: "center",
-                  gap: 6,
-                  zIndex: 3,
-                  position: "relative"
-                }}
-              >
-                <span style={{ fontSize: 64 }}>👤</span>
-              </div>
+            <img
+              src="/profile-abhishek.png"
+              alt="Abhishek Yadav"
+              className="hero-portrait-img"
+              onError={(e) => {
+                e.target.onerror = null;
+                e.target.style.display = "none";
+                e.target.nextSibling.style.display = "flex";
+              }}
+            />
+            <div
+              style={{
+                display: "none",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 6,
+                zIndex: 3,
+                position: "relative"
+              }}
+            >
+              <span style={{ fontSize: 64 }}>👤</span>
             </div>
           </div>
         </div>

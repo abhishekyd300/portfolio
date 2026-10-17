@@ -10,11 +10,18 @@ export const skillCategories = [
     items: ["C++", "JavaScript"],
   },
   {
-    cat: "Technologies",
+    cat: "Frontend",
     color: "#34d399",
     bg: "rgba(52,211,153,0.1)",
     border: "rgba(52,211,153,0.25)",
-    items: ["HTML", "CSS", "React", "Node.js", "Express.js"],
+    items: ["HTML", "CSS", "React"],
+  },
+  {
+    cat: "Backend",
+    color: "#a855f7",
+    bg: "rgba(168,85,247,0.1)",
+    border: "rgba(168,85,247,0.25)",
+    items: ["Node.js", "Express.js"],
   },
   {
     cat: "Database",
@@ -28,6 +35,13 @@ export const skillCategories = [
     color: "#38bdf8",
     bg: "rgba(56,189,248,0.1)",
     border: "rgba(56,189,248,0.25)",
-    items: ["VS Code", "GitHub", "AWS", "DevOps", "Postman"],
+    items: ["VS Code", "AWS", "Postman"],
+  },
+  {
+    cat: "Version Control & Automation",
+    color: "#f43f5e",
+    bg: "rgba(244,63,94,0.1)",
+    border: "rgba(244,63,94,0.25)",
+    items: ["Git", "GitHub", "GitHub Actions", "Docker", "Kubernetes"],
   },
 ];

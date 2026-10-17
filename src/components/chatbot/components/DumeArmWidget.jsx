@@ -154,6 +154,7 @@ export function DumeArmWidget({ isOpen, onToggle, position = 'bottom-right' }) {
     const root = new T.Group();
     scene.add(root);
     const model = new T.Group();
+    model.rotation.y = PI; // Turn arm 180 degrees
     root.add(model);
 
     // base
@@ -230,10 +231,14 @@ export function DumeArmWidget({ isOpen, onToggle, position = 'bottom-right' }) {
     upper.add(neck);
 
     // head
+    const headMount = new T.Group();
+    headMount.position.set(H[0], H[1], 0);
+    headMount.rotation.y = PI;
+    upper.add(headMount);
+
     const head = new T.Group();
-    head.position.set(H[0], H[1], 0);
     head.rotation.order = 'YXZ';
-    upper.add(head);
+    headMount.add(head);
     head.add(rr(1.05, 0.8, 0.34, 0.8, 0.05, steel));
     const zf = 0.46;
     const vis = rr(0.7, 0.34, 0.14, 0.1, 0.01, dark);

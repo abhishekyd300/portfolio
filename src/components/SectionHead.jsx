@@ -6,10 +6,10 @@ export function SectionHead({ label, title, color = "#a78bfa" }) {
       <span
         style={{
           color,
-          fontSize: 12,
+          fontSize: 14,
           letterSpacing: "0.14em",
           textTransform: "uppercase",
-          fontWeight: 700
+          fontWeight: 800
         }}
       >
         {label}

@@ -70,28 +70,12 @@ export function Navbar({ active, setActive }) {
             margin: "0 auto",
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
+            justifyContent: "center",
+            position: "relative",
             height: 64
           }}
         >
-          {/* Brand Logo */}
-          <a
-            href="#about"
-            onClick={() => handleLinkClick("About")}
-            style={{
-              fontFamily: "'Outfit', sans-serif",
-              fontWeight: 800,
-              fontSize: 22,
-              color: "#a78bfa",
-              letterSpacing: "-0.03em",
-              textDecoration: "none",
-              cursor: "pointer"
-            }}
-          >
-            AY<span style={{ color: "#fff" }}>.</span>
-          </a>
-
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links (Centered) */}
           <div className="nav-desktop-links" style={{ display: "flex", gap: 4, alignItems: "center" }}>
             {links.map((l) => (
               <a
@@ -118,6 +102,7 @@ export function Navbar({ active, setActive }) {
           <button
             type="button"
             className="nav-hamburger-btn"
+            style={{ position: "absolute", right: 0 }}
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={isOpen}
