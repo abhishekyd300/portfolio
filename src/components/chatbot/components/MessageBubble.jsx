@@ -269,7 +269,7 @@ export function ContactDraftCard({ draft, onAction }) {
               </svg>
               Message
             </span>
-            <div className="pc-contact-quote">&ldquo;{draft.message}&rdquo;</div>
+            <div className="pc-contact-quote">{'\u201C'}{draft.message}{'\u201D'}</div>
           </div>
         )}
       </div>

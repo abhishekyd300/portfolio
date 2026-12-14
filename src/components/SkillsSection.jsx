@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
 import { ICONS } from "./Icons";
 import { skillCategories } from "../data/skills";
@@ -16,38 +17,42 @@ function SkillChip({ item, color }) {
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 14,
-        background: hovered ? "rgba(255, 255, 255, 0.05)" : "rgba(255, 255, 255, 0.03)",
-        border: `1px solid ${hovered ? color : "rgba(255, 255, 255, 0.08)"}`,
-        borderRadius: 18,
-        padding: "24px 22px",
-        transition: "all 0.25s ease",
-        transform: hovered ? "translateY(-4px)" : "none",
-        boxShadow: hovered ? `0 0 18px ${color}80, 0 0 35px ${color}30` : "none",
+        gap: 16,
+        background: "var(--card-bg)",
+        border: `1px solid ${hovered ? "var(--accent-color)" : "var(--card-border)"}`,
+        borderRadius: 20,
+        padding: "24px 20px",
+        transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+        transform: hovered ? "translateY(-8px)" : "none",
+        boxShadow: hovered ? "0 15px 30px rgba(0,0,0,0.4)" : "none",
         cursor: "default",
-        minWidth: 115
+        flex: "1 1 140px",
+        maxWidth: 180,
       }}
     >
       <div
-        className="skill-chip-icon"
         style={{
-          width: 48,
-          height: 48,
+          width: 56,
+          height: 56,
           display: "flex",
           alignItems: "center",
-          justifyContent: "center"
+          justifyContent: "center",
+          background: "rgba(255, 255, 255, 0.03)",
+          borderRadius: "14px",
+          transition: "all 0.3s ease",
+          transform: hovered ? "scale(1.1)" : "none",
         }}
       >
-        {Icon ? <Icon /> : <span style={{ fontSize: 36 }}>💻</span>}
+        {Icon ? <Icon /> : <span style={{ fontSize: 32 }}>💻</span>}
       </div>
       <span
         style={{
-          color: "#fff",
+          color: hovered ? "var(--accent-color)" : "#fff",
           fontSize: 14,
           fontWeight: 700,
           textAlign: "center",
           letterSpacing: "0.02em",
-          whiteSpace: "nowrap"
+          transition: "color 0.3s ease"
         }}
       >
         {item}
@@ -59,32 +64,46 @@ function SkillChip({ item, color }) {
 export function SkillsSection() {
   return (
     <section id="skills" style={{ padding: "100px clamp(1rem, 5vw, 4rem)", maxWidth: 1200, margin: "0 auto" }}>
-      <SectionHead label="Expertise" title="Technical Skills" />
+      <FadeIn>
+        <SectionHead label="Expertise" title="Technical Skills" />
+      </FadeIn>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 48 }}>
-        {skillCategories.map((cat) => (
-          <div key={cat.cat}>
-            <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 18 }}>
-              <div style={{ width: 4, height: 26, borderRadius: 4, background: cat.color, flexShrink: 0 }} />
-              <span
-                style={{
-                  color: cat.color,
-                  fontSize: 14,
-                  fontWeight: 800,
-                  letterSpacing: "0.12em",
-                  textTransform: "uppercase"
-                }}
-              >
-                {cat.cat}
-              </span>
-            </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 60 }}>
+        {skillCategories.map((cat, idx) => (
+          <FadeIn key={cat.cat} delay={idx * 0.1}>
+            <div key={cat.cat}>
+              <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 24 }}>
+                <div style={{
+                  width: 32,
+                  height: 2,
+                  background: "var(--accent-color)",
+                  opacity: 0.5
+                }} />
+                <h3
+                  style={{
+                    color: "#fff",
+                    fontSize: 18,
+                    fontWeight: 700,
+                    letterSpacing: "0.05em",
+                    textTransform: "uppercase",
+                    margin: 0
+                  }}
+                >
+                  {cat.cat}
+                </h3>
+              </div>
 
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 18 }}>
-              {cat.items.map((item) => (
-                <SkillChip key={item} item={item} color={cat.color} />
-              ))}
+              <div style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
+                gap: 20
+              }}>
+                {cat.items.map((item) => (
+                  <SkillChip key={item} item={item} color={cat.color} />
+                ))}
+              </div>
             </div>
-          </div>
+          </FadeIn>
         ))}
       </div>
     </section>

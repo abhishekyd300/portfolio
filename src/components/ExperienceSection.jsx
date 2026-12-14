@@ -7,14 +7,30 @@ export function ExperienceSection() {
 
   const experiences = [
     {
+      company: "Savitri PG House",
+      role: "Full Stack Developer",
+      type: "Freelancing",
+      location: "Remote",
+      color: "var(--accent-color)",
+      icon: "🏠",
+      pdfUrl: null,
+      highlights: [
+        "Developing a specialized Rent Management CRM for an Indian PG owner as a lead freelancer.",
+        "Architecting a monorepo with Next.js 14 App Router, Express, and Firebase for high performance.",
+        "Implementing custom authentication claims and Firestore-based data management for secure, real-time operations.",
+        "Managing the end-to-end deployment and scaling on custom domain (savitripghouse.tech)."
+      ],
+      certified: false
+    },
+    {
       company: "Synent Technologies",
       role: "Web Development & Designing Intern",
       type: "Fellowship Program",
-      date: "June 2026 - Present",
+      date: "June 2026 - August 2026",
       location: "Remote / Hybrid",
       candidateId: "SYN/J2/IP1172",
       offerLetterDate: "05 June 2026",
-      color: "#fd6e0a",
+      color: "var(--accent-color)",
       icon: "🏢",
       pdfUrl: "/Abhishek Yadav_Offer_Letter.pdf",
       highlights: [
@@ -27,34 +43,42 @@ export function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" style={{ padding: "80px clamp(1rem, 5vw, 4rem)", maxWidth: 1200, margin: "0 auto" }}>
+    <section id="experience" style={{ padding: "100px clamp(1rem, 5vw, 4rem)", maxWidth: 1200, margin: "0 auto" }}>
       <FadeIn>
-        <SectionHead label="Career Journey" title="Work Experience" color="#fd6e0a" />
+        <SectionHead label="Career Journey" title="Work Experience" />
       </FadeIn>
 
-      <div style={{ display: "flex", flexDirection: "column", gap: 24, marginTop: 32 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 32, marginTop: 40 }}>
         {experiences.map((exp, idx) => (
           <FadeIn key={idx} delay={idx * 0.15}>
             <div
               style={{
-                background: "rgba(255, 255, 255, 0.03)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
-                borderRadius: 20,
-                padding: "32px clamp(20px, 4vw, 36px)",
+                background: "var(--card-bg)",
+                border: "1px solid var(--card-border)",
+                borderRadius: 24,
+                padding: "40px clamp(24px, 5vw, 48px)",
                 position: "relative",
                 overflow: "hidden",
-                transition: "all 0.3s ease"
+                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)"
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.borderColor = "var(--accent-color)";
+                e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.4)";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "var(--card-border)";
+                e.currentTarget.style.boxShadow = "none";
               }}
             >
-              {/* Accent bar */}
+              {/* Left Accent Border */}
               <div
                 style={{
                   position: "absolute",
                   top: 0,
                   left: 0,
-                  width: 4,
+                  width: 6,
                   height: "100%",
-                  background: exp.color
+                  background: "var(--accent-color)"
                 }}
               />
 
@@ -64,109 +88,142 @@ export function ExperienceSection() {
                   flexWrap: "wrap",
                   justifyContent: "space-between",
                   alignItems: "flex-start",
-                  gap: 16,
-                  marginBottom: 16
+                  gap: 24,
+                  marginBottom: 32
                 }}
               >
-                <div>
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 6 }}>
-                    <span style={{ fontSize: 28 }}>{exp.icon}</span>
-                    <h3
-                      style={{
-                        fontSize: 22,
-                        fontWeight: 700,
-                        color: "#fff",
-                        fontFamily: "'Outfit', sans-serif",
-                        margin: 0
-                      }}
-                    >
-                      {exp.role}
-                    </h3>
+                <div style={{ flex: 1, minWidth: 300 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 12 }}>
+                    <div style={{
+                      width: 50,
+                      height: 50,
+                      background: "rgba(245, 212, 66, 0.1)",
+                      borderRadius: "12px",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      fontSize: 24,
+                      border: "1px solid rgba(245, 212, 66, 0.2)"
+                    }}>
+                      {exp.icon}
+                    </div>
+                    <div>
+                      <h3
+                        style={{
+                          fontSize: 24,
+                          fontWeight: 700,
+                          color: "#fff",
+                          margin: 0
+                        }}
+                      >
+                        {exp.role}
+                      </h3>
+                      <h4 style={{ fontSize: 16, color: "var(--accent-color)", fontWeight: 600, margin: "4px 0 0" }}>
+                        {exp.company} <span style={{ color: "var(--text-secondary)", fontWeight: 400 }}>• {exp.type}</span>
+                      </h4>
+                    </div>
                   </div>
-                  <h4 style={{ fontSize: 16, color: exp.color, fontWeight: 600, margin: "4px 0 0" }}>
-                    {exp.company} <span style={{ color: "rgba(255,255,255,0.4)", fontWeight: 400 }}>• {exp.type}</span>
-                  </h4>
                 </div>
 
                 <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  <span
-                    style={{
-                      display: "inline-block",
-                      padding: "6px 14px",
-                      borderRadius: 20,
-                      background: `${exp.color}15`,
-                      border: `1px solid ${exp.color}40`,
-                      color: exp.color,
-                      fontSize: 13,
-                      fontWeight: 600
-                    }}
-                  >
-                    {exp.date}
-                  </span>
-                  <div style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", marginTop: 6 }}>
-                    Candidate ID: {exp.candidateId}
-                  </div>
+                  {exp.date && (
+                    <span
+                      style={{
+                        display: "inline-block",
+                        padding: "8px 18px",
+                        borderRadius: 30,
+                        background: "rgba(245, 212, 66, 0.05)",
+                        border: "1px solid rgba(245, 212, 66, 0.2)",
+                        color: "var(--accent-color)",
+                        fontSize: 14,
+                        fontWeight: 700
+                      }}
+                    >
+                      {exp.date}
+                    </span>
+                  )}
+                  {exp.candidateId && (
+                    <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 10, fontWeight: 500 }}>
+                      ID: {exp.candidateId}
+                    </div>
+                  )}
                 </div>
               </div>
 
               {/* Highlights */}
-              <ul style={{ padding: 0, margin: "20px 0 24px", listStyle: "none" }}>
+              <div style={{ marginBottom: 32 }}>
                 {exp.highlights.map((item, i) => (
-                  <li
+                  <div
                     key={i}
                     style={{
                       display: "flex",
-                      gap: 10,
-                      color: "rgba(255, 255, 255, 0.7)",
-                      fontSize: 14.5,
-                      lineHeight: 1.6,
-                      marginBottom: 10
+                      gap: 12,
+                      color: "var(--text-secondary)",
+                      fontSize: 16,
+                      lineHeight: 1.7,
+                      marginBottom: 16,
+                      alignItems: "flex-start"
                     }}
                   >
-                    <span style={{ color: exp.color }}>▸</span>
-                    {item}
-                  </li>
+                    <div style={{
+                      marginTop: 8,
+                      width: 8,
+                      height: 8,
+                      borderRadius: "50%",
+                      background: "var(--accent-color)",
+                      flexShrink: 0,
+                      boxShadow: "0 0 10px var(--accent-color)"
+                    }} />
+                    <span>{item}</span>
+                  </div>
                 ))}
-              </ul>
+              </div>
 
-              {/* PDF Document View Action */}
+              {/* Action */}
               {exp.certified && (
-                <div style={{ display: "flex", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                <div style={{
+                  display: "flex",
+                  gap: 16,
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  paddingTop: 32,
+                  borderTop: "1px solid var(--card-border)"
+                }}>
                   <button
                     onClick={() => setSelectedPdf({ title: `${exp.company} Offer Letter`, url: exp.pdfUrl })}
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
-                      gap: 8,
-                      background: "rgba(253, 110, 10, 0.15)",
-                      border: "1px solid rgba(253, 110, 10, 0.4)",
-                      color: "#fd6e0a",
-                      padding: "10px 20px",
-                      borderRadius: 10,
-                      fontSize: 13.5,
-                      fontWeight: 600,
+                      gap: 10,
+                      background: "var(--accent-color)",
+                      border: "none",
+                      color: "var(--bg-color)",
+                      padding: "14px 28px",
+                      borderRadius: "12px",
+                      fontSize: 15,
+                      fontWeight: 700,
                       cursor: "pointer",
-                      transition: "all 0.2s ease"
+                      transition: "all 0.3s ease"
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "rgba(253, 110, 10, 0.28)";
-                      e.currentTarget.style.transform = "translateY(-2px)";
+                      e.currentTarget.style.transform = "scale(1.02)";
+                      e.currentTarget.style.boxShadow = "0 10px 20px rgba(245, 212, 66, 0.2)";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = "rgba(253, 110, 10, 0.15)";
                       e.currentTarget.style.transform = "none";
+                      e.currentTarget.style.boxShadow = "none";
                     }}
                   >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                       <polyline points="14 2 14 8 20 8" />
                       <line x1="16" y1="13" x2="8" y2="13" />
                       <line x1="16" y1="17" x2="8" y2="17" />
                     </svg>
-                    View Offer Letter PDF
+                    View Offer Letter
                   </button>
-                  <span style={{ fontSize: 12, color: "rgba(255, 255, 255, 0.4)" }}>
-                    Verified PDF Document • Issued June 05, 2026
+                  <span style={{ fontSize: 13, color: "var(--text-secondary)", fontWeight: 500 }}>
+                    Verified Document • Issued {exp.offerLetterDate}
                   </span>
                 </div>
               )}
@@ -183,59 +240,62 @@ export function ExperienceSection() {
             position: "fixed",
             inset: 0,
             zIndex: 1000,
-            background: "rgba(0, 0, 0, 0.85)",
-            backdropFilter: "blur(8px)",
+            background: "rgba(0, 47, 45, 0.9)",
+            backdropFilter: "blur(12px)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: 20
+            padding: 24
           }}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             style={{
               position: "relative",
-              maxWidth: 900,
+              maxWidth: 1000,
               width: "100%",
-              height: "88vh",
-              background: "#0b0d1e",
-              border: "1px solid rgba(253, 110, 10, 0.35)",
-              borderRadius: 16,
+              height: "85vh",
+              background: "var(--card-bg)",
+              border: "1px solid var(--accent-color)",
+              borderRadius: 24,
               overflow: "hidden",
               display: "flex",
               flexDirection: "column",
-              boxShadow: "0 25px 70px rgba(0,0,0,0.8)"
+              boxShadow: "0 30px 60px rgba(0,0,0,0.6)"
             }}
           >
             {/* Modal Header */}
             <div
               style={{
-                padding: "14px 20px",
-                background: "rgba(255, 255, 255, 0.04)",
-                borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
+                padding: "20px 32px",
+                background: "rgba(255, 255, 255, 0.03)",
+                borderBottom: "1px solid var(--card-border)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center"
               }}
             >
-              <h4 style={{ margin: 0, color: "#fff", fontSize: 16, fontWeight: 700, fontFamily: "'Outfit', sans-serif" }}>
-                📄 {selectedPdf.title}
+              <h4 style={{ margin: 0, color: "#fff", fontSize: 18, fontWeight: 700 }}>
+                {selectedPdf.title}
               </h4>
-              <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-                <button
-                  onClick={() => setSelectedPdf(null)}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: "rgba(255, 255, 255, 0.7)",
-                    fontSize: 22,
-                    cursor: "pointer",
-                    lineHeight: 1
-                  }}
-                >
-                  ✕
-                </button>
-              </div>
+              <button
+                onClick={() => setSelectedPdf(null)}
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "none",
+                  color: "#fff",
+                  width: 36,
+                  height: 36,
+                  borderRadius: "50%",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  cursor: "pointer",
+                  fontSize: 18
+                }}
+              >
+                ✕
+              </button>
             </div>
 
             {/* Embedded PDF Viewer */}

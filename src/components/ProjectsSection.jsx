@@ -5,192 +5,123 @@ import { projects } from "../data/projects";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" style={{ padding: "0 clamp(1rem, 5vw, 4rem) 100px", maxWidth: 1200, margin: "0 auto" }}>
+    <section id="projects" style={{ padding: "100px clamp(1rem, 5vw, 4rem)", maxWidth: 1200, margin: "0 auto" }}>
       <FadeIn>
-        <SectionHead label="Portfolio" title="Featured Projects" color="#22d3ee" />
+        <SectionHead label="My Work" title="Featured Projects" />
       </FadeIn>
-      
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 24 }}>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(360px, 1fr))", gap: 32 }}>
         {projects.map((p, i) => (
-          <FadeIn key={p.title} delay={i * 0.15}>
+          <FadeIn key={p.title} delay={i * 0.1}>
             <div
               style={{
-                background: "rgba(255, 255, 255, 0.04)",
-                border: "1px solid rgba(255, 255, 255, 0.09)",
+                background: "var(--card-bg)",
+                border: "1px solid var(--card-border)",
                 borderRadius: 24,
-                padding: "36px 32px",
+                overflow: "hidden",
                 height: "100%",
-                boxSizing: "border-box",
-                transition: "transform 0.35s, box-shadow 0.35s, border-color 0.35s",
-                position: "relative",
-                overflow: "hidden"
+                display: "flex",
+                flexDirection: "column",
+                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.transform = "translateY(-8px)";
-                e.currentTarget.style.boxShadow = `0 30px 80px ${p.color}22`;
-                e.currentTarget.style.borderColor = p.color + "55";
+                e.currentTarget.style.borderColor = "var(--accent-color)";
+                e.currentTarget.style.transform = "translateY(-10px)";
+                e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.4)";
               }}
               onMouseLeave={(e) => {
+                e.currentTarget.style.borderColor = "var(--card-border)";
                 e.currentTarget.style.transform = "none";
                 e.currentTarget.style.boxShadow = "none";
-                e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.09)";
               }}
             >
-              <div
-                style={{
-                  position: "absolute",
-                  top: -40,
-                  right: -40,
-                  width: 160,
-                  height: 160,
-                  borderRadius: "50%",
-                  background: `radial-gradient(circle, ${p.color}15 0%, transparent 70%)`,
-                  pointerEvents: "none"
-                }}
-              />
-              
-              <div style={{ fontSize: 44, marginBottom: 16 }}>{p.icon}</div>
-              
-              <h3
-                style={{
-                  fontFamily: "'Outfit', sans-serif",
-                  color: "#fff",
-                  fontSize: 22,
-                  fontWeight: 700,
-                  margin: "0 0 4px",
-                  letterSpacing: "-0.02em"
-                }}
-              >
-                {p.title}
-              </h3>
-              
-              <p style={{ color: p.color, fontSize: 13, fontWeight: 600, margin: "0 0 20px" }}>{p.subtitle}</p>
-              
-              <ul style={{ padding: 0, margin: "0 0 24px", listStyle: "none" }}>
-                {p.bullets.map((b, bi) => (
-                  <li
-                    key={bi}
-                    style={{
-                      display: "flex",
-                      gap: 10,
-                      color: "rgba(255, 255, 255, 0.58)",
-                      fontSize: 13.5,
-                      lineHeight: 1.65,
-                      marginBottom: 8
-                    }}
-                  >
-                    <span style={{ color: p.color, flexShrink: 0, marginTop: 3 }}>▸</span>
-                    {b}
-                  </li>
-                ))}
-              </ul>
-              
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginBottom: 24 }}>
-                {p.tags.map((t) => (
-                  <span
-                    key={t}
-                    style={{
-                      background: `${p.color}18`,
-                      border: `1px solid ${p.color}35`,
-                      color: p.color,
-                      borderRadius: 6,
-                      padding: "4px 10px",
-                      fontSize: 12,
-                      fontWeight: 600
-                    }}
-                  >
-                    {t}
-                  </span>
-                ))}
+              {/* Project Header/Icon Area */}
+              <div style={{
+                height: 200,
+                background: `linear-gradient(135deg, ${p.color}22 0%, var(--card-bg) 100%)`,
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 80,
+                borderBottom: "1px solid var(--card-border)"
+              }}>
+                {p.icon}
               </div>
 
-              {/* Action Buttons */}
-              <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-                <a
-                  href={p.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    flex: 1,
-                    minWidth: 110,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 7,
-                    background: p.color,
-                    color: "#000",
-                    textDecoration: "none",
-                    padding: "10px 16px",
-                    borderRadius: 10,
-                    fontSize: 13,
-                    fontWeight: 700,
-                    letterSpacing: "0.01em",
-                    transition: "transform 0.2s, box-shadow 0.2s",
-                    boxShadow: `0 4px 20px ${p.color}40`
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                    e.currentTarget.style.boxShadow = `0 8px 28px ${p.color}65`;
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.transform = "none";
-                    e.currentTarget.style.boxShadow = `0 4px 20px ${p.color}40`;
-                  }}
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
+              {/* Project Content */}
+              <div style={{ padding: "32px", flex: 1, display: "flex", flexDirection: "column" }}>
+                <div style={{ display: "flex", gap: 8, marginBottom: 12, flexWrap: "wrap" }}>
+                  {p.tags.map(tag => (
+                    <span key={tag} style={{
+                      fontSize: 10,
+                      fontWeight: 700,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.05em",
+                      color: "var(--accent-color)",
+                      background: "rgba(245, 212, 66, 0.1)",
+                      padding: "4px 10px",
+                      borderRadius: "6px",
+                      border: "1px solid rgba(245, 212, 66, 0.1)"
+                    }}>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <h3 style={{ color: "#fff", fontSize: 24, fontWeight: 700, marginBottom: 8 }}>{p.title}</h3>
+                <p style={{ color: "var(--accent-color)", fontSize: 14, fontWeight: 600, marginBottom: 16 }}>{p.subtitle}</p>
+
+                <p style={{
+                  color: "var(--text-secondary)",
+                  fontSize: 14,
+                  lineHeight: 1.6,
+                  marginBottom: 24,
+                  flex: 1
+                }}>
+                  {p.bullets[0]} {/* Showing first bullet as short description */}
+                </p>
+
+                <div style={{ display: "flex", gap: 12 }}>
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      flex: 1,
+                      background: "var(--accent-color)",
+                      color: "var(--bg-color)",
+                      textDecoration: "none",
+                      padding: "12px",
+                      borderRadius: "10px",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      textAlign: "center",
+                      transition: "all 0.2s"
+                    }}
                   >
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                    <polyline points="15 3 21 3 21 9" />
-                    <line x1="10" y1="14" x2="21" y2="3" />
-                  </svg>
-                  Live Demo
-                </a>
-                
-                <a
-                  href={p.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={{
-                    flex: 1,
-                    minWidth: 110,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    gap: 7,
-                    background: "rgba(255, 255, 255, 0.07)",
-                    border: "1px solid rgba(255, 255, 255, 0.15)",
-                    color: "#fff",
-                    textDecoration: "none",
-                    padding: "10px 16px",
-                    borderRadius: 10,
-                    fontSize: 13,
-                    fontWeight: 700,
-                    transition: "background 0.2s, border-color 0.2s, transform 0.2s"
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "rgba(255, 255, 255, 0.13)";
-                    e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.28)";
-                    e.currentTarget.style.transform = "translateY(-2px)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "rgba(255, 255, 255, 0.07)";
-                    e.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.15)";
-                    e.currentTarget.style.transform = "none";
-                  }}
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
-                  </svg>
-                  GitHub
-                </a>
+                    Live Demo
+                  </a>
+                  <a
+                    href={p.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      flex: 1,
+                      background: "rgba(255,255,255,0.05)",
+                      color: "#fff",
+                      border: "1px solid rgba(255,255,255,0.1)",
+                      textDecoration: "none",
+                      padding: "12px",
+                      borderRadius: "10px",
+                      fontSize: 14,
+                      fontWeight: 700,
+                      textAlign: "center",
+                      transition: "all 0.2s"
+                    }}
+                  >
+                    GitHub
+                  </a>
+                </div>
               </div>
             </div>
           </FadeIn>

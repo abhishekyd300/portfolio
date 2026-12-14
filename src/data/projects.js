@@ -62,4 +62,19 @@ export const projects = [
       "Role-aware React SPA with permission-gated navigation and shared modular table/form components",
     ],
   },
+  {
+    title: "Savitri PG House CRM",
+    subtitle: "Rent Management CRM for Indian PG",
+    tags: ["Next.js 14", "TypeScript", "Node.js", "Firebase", "Freelancing"],
+    color: "#f97316",
+    icon: "🏠",
+    liveUrl: "https://savitripghouse.tech",
+    githubUrl: "https://github.com/abhishekyd300",
+    bullets: [
+      "Rent management CRM for an Indian PG owner with real-time tracking",
+      "Monorepo architecture with Next.js 14 App Router and Express backend",
+      "Firebase Firestore for database and Auth with custom claims for RBAC",
+      "Shared packages for types and Zod schemas ensuring type safety across stack",
+    ],
+  },
 ];

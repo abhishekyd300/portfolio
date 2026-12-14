@@ -10,70 +10,69 @@ export function EducationSection() {
       period: "2023 – 2027",
       cgpa: "7.85",
       status: "Ongoing",
-      color: "#a78bfa",
-      glow: "rgba(167, 139, 250, 0.15)",
+      color: "var(--accent-color)",
       logo: "🎓",
       highlights: ["MERN Stack Development", "Data Structures & Algorithms", "Cloud Computing", "Database Management"],
     },
   ];
 
   return (
-    <section style={{ padding: "0 clamp(1rem, 5vw, 4rem) 100px", maxWidth: 1200, margin: "0 auto" }}>
+    <section id="education" style={{ padding: "0 clamp(1rem, 5vw, 4rem) 100px", maxWidth: 1200, margin: "0 auto" }}>
       <FadeIn>
-        <SectionHead label="Academic Journey" title="Education" color="#f59e0b" />
+        <SectionHead label="Academic Journey" title="Education" />
       </FadeIn>
-      
-      <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 24, marginTop: 40 }}>
         {edu.map((e, i) => (
           <FadeIn key={e.institution} delay={i * 0.1}>
             <div
               style={{
-                background: "rgba(255, 255, 255, 0.03)",
-                border: "1px solid rgba(255, 255, 255, 0.08)",
+                background: "var(--card-bg)",
+                border: "1px solid var(--card-border)",
                 borderRadius: 24,
-                padding: "36px 36px",
+                padding: "40px clamp(24px, 5vw, 48px)",
                 position: "relative",
                 overflow: "hidden",
-                transition: "border-color 0.3s, box-shadow 0.3s"
+                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)"
               }}
               onMouseEnter={(el) => {
-                el.currentTarget.style.borderColor = e.color + "50";
-                el.currentTarget.style.boxShadow = `0 20px 60px ${e.glow}`;
+                el.currentTarget.style.borderColor = "var(--accent-color)";
+                el.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.4)";
               }}
               onMouseLeave={(el) => {
-                el.currentTarget.style.borderColor = "rgba(255, 255, 255, 0.08)";
+                el.currentTarget.style.borderColor = "var(--card-border)";
                 el.currentTarget.style.boxShadow = "none";
               }}
             >
-              {/* bg glow */}
+              {/* background decorative element */}
               <div
                 style={{
                   position: "absolute",
                   top: -60,
                   right: -60,
-                  width: 200,
-                  height: 200,
+                  width: 240,
+                  height: 240,
                   borderRadius: "50%",
-                  background: `radial-gradient(circle, ${e.color}12 0%, transparent 70%)`,
+                  background: "radial-gradient(circle, rgba(245, 212, 66, 0.05) 0%, transparent 70%)",
                   pointerEvents: "none"
                 }}
               />
-              
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
+
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 32, alignItems: "flex-start" }}>
                 {/* Left Info Column */}
-                <div style={{ flex: 1, minWidth: 240 }}>
-                  <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
+                <div style={{ flex: 1, minWidth: 300 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 20, marginBottom: 20 }}>
                     <div
                       style={{
-                        width: 52,
-                        height: 52,
-                        borderRadius: 14,
-                        background: `${e.color}18`,
-                        border: `1px solid ${e.color}30`,
+                        width: 64,
+                        height: 64,
+                        borderRadius: 16,
+                        background: "rgba(245, 212, 66, 0.1)",
+                        border: "1px solid rgba(245, 212, 66, 0.2)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: 26,
+                        fontSize: 32,
                         flexShrink: 0
                       }}
                     >
@@ -82,42 +81,41 @@ export function EducationSection() {
                     <div>
                       <h3
                         style={{
-                          fontFamily: "'Outfit', sans-serif",
                           color: "#fff",
-                          fontSize: 19,
+                          fontSize: 22,
                           fontWeight: 700,
                           margin: 0,
-                          letterSpacing: "-0.02em"
+                          letterSpacing: "-0.01em"
                         }}
                       >
                         {e.degree}
                       </h3>
-                      <p style={{ color: e.color, fontSize: 14, fontWeight: 600, margin: "3px 0 0" }}>{e.institution}</p>
+                      <p style={{ color: "var(--accent-color)", fontSize: 16, fontWeight: 600, margin: "6px 0 0" }}>{e.institution}</p>
                     </div>
                   </div>
-                  
-                  <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 16 }}>
+
+                  <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
                     <span
                       style={{
-                        background: "rgba(255, 255, 255, 0.06)",
-                        border: "1px solid rgba(255, 255, 255, 0.1)",
-                        color: "rgba(255, 255, 255, 0.6)",
-                        borderRadius: 8,
-                        padding: "4px 12px",
-                        fontSize: 12,
-                        fontWeight: 500
+                        background: "rgba(255, 255, 255, 0.05)",
+                        border: "1px solid var(--card-border)",
+                        color: "var(--text-secondary)",
+                        borderRadius: 10,
+                        padding: "6px 14px",
+                        fontSize: 13,
+                        fontWeight: 600
                       }}
                     >
                       📅 {e.period}
                     </span>
                     <span
                       style={{
-                        background: `${e.color}18`,
-                        border: `1px solid ${e.color}30`,
-                        color: e.color,
-                        borderRadius: 8,
-                        padding: "4px 12px",
-                        fontSize: 12,
+                        background: "rgba(245, 212, 66, 0.1)",
+                        border: "1px solid rgba(245, 212, 66, 0.2)",
+                        color: "var(--accent-color)",
+                        borderRadius: 10,
+                        padding: "6px 14px",
+                        fontSize: 13,
                         fontWeight: 700
                       }}
                     >
@@ -125,12 +123,12 @@ export function EducationSection() {
                     </span>
                     <span
                       style={{
-                        background: "rgba(34, 197, 94, 0.12)",
-                        border: "1px solid rgba(34, 197, 94, 0.25)",
-                        color: "#22c55e",
-                        borderRadius: 8,
-                        padding: "4px 12px",
-                        fontSize: 12,
+                        background: "rgba(34, 197, 94, 0.1)",
+                        border: "1px solid rgba(34, 197, 94, 0.2)",
+                        color: "#4ade80",
+                        borderRadius: 10,
+                        padding: "6px 14px",
+                        fontSize: 13,
                         fontWeight: 700
                       }}
                     >
@@ -140,30 +138,30 @@ export function EducationSection() {
                 </div>
 
                 {/* Highlights Column */}
-                <div style={{ flex: 1, minWidth: 220 }}>
+                <div style={{ flex: 1, minWidth: 280 }}>
                   <p
                     style={{
                       color: "rgba(255, 255, 255, 0.4)",
-                      fontSize: 11,
-                      fontWeight: 700,
+                      fontSize: 12,
+                      fontWeight: 800,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
-                      marginBottom: 12
+                      marginBottom: 16
                     }}
                   >
-                    Key Subjects
+                    Key Specializations
                   </p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                     {e.highlights.map((h) => (
                       <span
                         key={h}
                         style={{
-                          background: "rgba(255, 255, 255, 0.04)",
-                          border: "1px solid rgba(255, 255, 255, 0.09)",
-                          color: "rgba(255, 255, 255, 0.65)",
-                          borderRadius: 8,
-                          padding: "5px 12px",
-                          fontSize: 12,
+                          background: "rgba(255, 255, 255, 0.03)",
+                          border: "1px solid var(--card-border)",
+                          color: "var(--text-secondary)",
+                          borderRadius: 10,
+                          padding: "8px 16px",
+                          fontSize: 13,
                           fontWeight: 500
                         }}
                       >

@@ -35,7 +35,7 @@ export const skillCategories = [
     color: "#38bdf8",
     bg: "rgba(56,189,248,0.1)",
     border: "rgba(56,189,248,0.25)",
-    items: ["VS Code", "AWS", "Postman"],
+    items: ["VS Code", "AWS", "Postman", "Firebase"],
   },
   {
     cat: "Version Control & Automation",

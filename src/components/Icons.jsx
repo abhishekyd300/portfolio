@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaGithub, FaInfinity } from "react-icons/fa";
 import { VscCode } from "react-icons/vsc";
-import { SiGit, SiGithubactions, SiDocker, SiKubernetes } from "react-icons/si";
+import { SiGit, SiGithubactions, SiDocker, SiKubernetes, SiFirebase } from "react-icons/si";
 
 export const ICONS = {
   "C++": () => (
@@ -158,6 +158,9 @@ export const ICONS = {
   ),
   "Kubernetes": () => (
     <SiKubernetes size={34} color="#326CE5" />
+  ),
+  "Firebase": () => (
+    <SiFirebase size={34} color="#FFCA28" />
   ),
   "Kubernities": () => ICONS["Kubernetes"](),
   "kubernities": () => ICONS["Kubernetes"](),

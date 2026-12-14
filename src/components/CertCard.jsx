@@ -11,14 +11,14 @@ export function CertCard({ cert }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        background: hovered ? "rgba(255, 255, 255, 0.055)" : "rgba(255, 255, 255, 0.03)",
-        border: `1px solid ${hovered ? cert.color + "50" : "rgba(255, 255, 255, 0.08)"}`,
-        borderRadius: 20,
+        background: "var(--card-bg)",
+        border: `1px solid ${hovered ? "var(--accent-color)" : "var(--card-border)"}`,
+        borderRadius: 24,
         padding: "0",
         overflow: "hidden",
-        transition: "all 0.32s ease",
-        transform: hovered ? "translateY(-6px)" : "none",
-        boxShadow: hovered ? `0 20px 56px ${cert.glow}` : "none",
+        transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
+        transform: hovered ? "translateY(-10px)" : "none",
+        boxShadow: hovered ? "0 20px 40px rgba(0,0,0,0.4)" : "none",
         display: "flex",
         flexDirection: "column",
         height: "100%"
@@ -28,10 +28,11 @@ export function CertCard({ cert }) {
         style={{
           position: "relative",
           width: "100%",
-          paddingBottom: "65%",
-          background: displayImg ? "rgba(0, 0, 0, 0.3)" : `linear-gradient(135deg, ${cert.color}12, rgba(255, 255, 255, 0.03))`,
+          paddingBottom: "60%",
+          background: "rgba(0, 0, 0, 0.2)",
           overflow: "hidden",
-          flexShrink: 0
+          flexShrink: 0,
+          borderBottom: "1px solid var(--card-border)"
         }}
       >
         {displayImg ? (
@@ -45,7 +46,9 @@ export function CertCard({ cert }) {
               width: "100%",
               height: "100%",
               objectFit: "contain",
-              padding: "16px"
+              padding: "24px",
+              transition: "transform 0.5s ease",
+              transform: hovered ? "scale(1.1)" : "scale(1)"
             }}
           />
         ) : (
@@ -59,53 +62,62 @@ export function CertCard({ cert }) {
               justifyContent: "center"
             }}
           >
-            <span style={{ fontSize: 42 }}>{cert.fallback}</span>
+            <span style={{ fontSize: 48 }}>{cert.fallback}</span>
           </div>
         )}
 
       </div>
 
       {/* Card Info */}
-      <div style={{ padding: "18px 20px 20px" }}>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 8 }}>
+      <div style={{ padding: "24px", flex: 1, display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
           <span
             style={{
-              background: `${cert.color}20`,
-              color: cert.color,
+              background: "rgba(245, 212, 66, 0.1)",
+              color: "var(--accent-color)",
               fontSize: 10,
               fontWeight: 800,
-              padding: "2px 10px",
-              borderRadius: 5,
-              letterSpacing: "0.07em"
+              padding: "4px 12px",
+              borderRadius: 6,
+              letterSpacing: "0.05em",
+              textTransform: "uppercase",
+              border: "1px solid rgba(245, 212, 66, 0.1)"
             }}
           >
             {cert.tag}
           </span>
           <div
             style={{
-              width: 7,
-              height: 7,
+              width: 8,
+              height: 8,
               borderRadius: "50%",
-              background: cert.color,
-              boxShadow: hovered ? `0 0 10px ${cert.color}` : "none",
+              background: "var(--accent-color)",
+              boxShadow: hovered ? "0 0 12px var(--accent-color)" : "none",
               transition: "box-shadow 0.3s"
             }}
           />
         </div>
-        <p
+        <h4
           style={{
-            color: hovered ? "#fff" : "rgba(255, 255, 255, 0.82)",
-            fontSize: 14,
+            color: "#fff",
+            fontSize: 16,
             fontWeight: 700,
-            lineHeight: 1.35,
-            margin: "0 0 4px",
-            transition: "color 0.25s",
-            fontFamily: "'Outfit', sans-serif"
+            lineHeight: 1.4,
+            margin: "0 0 8px",
+            transition: "color 0.3s"
           }}
         >
           {cert.name}
+        </h4>
+        <p style={{
+          color: "var(--text-secondary)",
+          fontSize: 13,
+          margin: 0,
+          marginTop: "auto",
+          fontWeight: 500
+        }}>
+          {cert.issuer}
         </p>
-        <p style={{ color: "rgba(255, 255, 255, 0.32)", fontSize: 12, margin: 0 }}>{cert.issuer}</p>
       </div>
     </div>
   );
