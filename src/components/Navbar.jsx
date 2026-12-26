@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { LuChevronRight } from "react-icons/lu";
 
 export function Navbar({ active, setActive }) {
   const links = ["About", "Services", "Projects", "Skills", "Achievements", "Contact"];
@@ -174,7 +175,7 @@ export function Navbar({ active, setActive }) {
             style={active === l ? { color: "var(--accent-color)", background: "rgba(245, 212, 66, 0.1)" } : {}}
           >
             <span>{l}</span>
-            <span style={{ fontSize: 13, opacity: 0.4 }}>▸</span>
+            <LuChevronRight size={16} style={{ opacity: 0.5 }} />
           </a>
         ))}
 

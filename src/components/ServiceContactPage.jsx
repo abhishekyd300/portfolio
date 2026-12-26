@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { projects } from "../data/projects";
 import { FadeIn } from "./FadeIn";
+import { LuArrowLeft } from "react-icons/lu";
 
 export function ServiceContactPage({ service, onBack }) {
   const [formData, setFormData] = useState({
@@ -59,10 +60,7 @@ export function ServiceContactPage({ service, onBack }) {
             padding: 0
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
+          <LuArrowLeft size={20} strokeWidth={2.5} />
           Back to Portfolio
         </button>
 
@@ -271,10 +269,22 @@ export function ServiceContactPage({ service, onBack }) {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: 24,
+                      color: p.color,
                       flexShrink: 0
                     }}>
-                      {p.icon}
+                      {p.image ? (
+                        <img
+                          src={p.image}
+                          alt={`${p.title} logo`}
+                          style={{
+                            width: 36,
+                            height: 36,
+                            objectFit: "contain",
+                          }}
+                        />
+                      ) : (
+                        React.createElement(p.icon, { size: 24, strokeWidth: 1.8 })
+                      )}
                     </div>
                     <div style={{ overflow: "hidden" }}>
                       <div style={{ color: "#fff", fontSize: 15, fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{p.title}</div>

@@ -1,4 +1,12 @@
 import React, { useState, useRef, useEffect } from 'react';
+import {
+  LuMaximize2,
+  LuMinimize2,
+  LuEllipsisVertical,
+  LuRefreshCw,
+  LuX,
+  LuSend,
+} from 'react-icons/lu';
 import { MessageBubble } from './MessageBubble.jsx';
 import { ThinkingIndicator } from './ThinkingIndicator.jsx';
 import { QuickSuggestions } from './QuickSuggestions.jsx';
@@ -81,19 +89,9 @@ export function ChatWindow({
             aria-label={isExpanded ? 'Restore window size' : 'Expand window size'}
           >
             {isExpanded ? (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="4 14 10 14 10 20" />
-                <polyline points="20 10 14 10 14 4" />
-                <line x1="14" y1="10" x2="21" y2="3" />
-                <line x1="3" y1="21" x2="10" y2="14" />
-              </svg>
+              <LuMinimize2 size={15} />
             ) : (
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <polyline points="15 3 21 3 21 9" />
-                <polyline points="9 21 3 21 3 15" />
-                <line x1="21" y1="3" x2="14" y2="10" />
-                <line x1="3" y1="21" x2="10" y2="14" />
-              </svg>
+              <LuMaximize2 size={15} />
             )}
           </button>
 
@@ -107,11 +105,7 @@ export function ChatWindow({
               aria-label="More options"
               aria-expanded={isMenuOpen}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5" r="1.8" />
-                <circle cx="12" cy="12" r="1.8" />
-                <circle cx="12" cy="19" r="1.8" />
-              </svg>
+              <LuEllipsisVertical size={18} />
             </button>
 
             {isMenuOpen && (
@@ -126,22 +120,12 @@ export function ChatWindow({
                 >
                   {isExpanded ? (
                     <>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <polyline points="4 14 10 14 10 20" />
-                        <polyline points="20 10 14 10 14 4" />
-                        <line x1="14" y1="10" x2="21" y2="3" />
-                        <line x1="3" y1="21" x2="10" y2="14" />
-                      </svg>
+                      <LuMinimize2 size={15} />
                       <span>Restore Compact Size</span>
                     </>
                   ) : (
                     <>
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <polyline points="15 3 21 3 21 9" />
-                        <polyline points="9 21 3 21 3 15" />
-                        <line x1="21" y1="3" x2="14" y2="10" />
-                        <line x1="3" y1="21" x2="10" y2="14" />
-                      </svg>
+                      <LuMaximize2 size={15} />
                       <span>Expand Chat Window</span>
                     </>
                   )}
@@ -157,12 +141,7 @@ export function ChatWindow({
                     setIsMenuOpen(false);
                   }}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
-                    <path d="M21 3v5h-5" />
-                    <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
-                    <path d="M8 16H3v5" />
-                  </svg>
+                  <LuRefreshCw size={15} />
                   <span>Clear & Refresh Chat</span>
                 </button>
               </div>
@@ -176,10 +155,7 @@ export function ChatWindow({
             title="Close chat"
             onClick={onClose}
           >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
+            <LuX size={18} />
           </button>
         </div>
       </div>
@@ -220,10 +196,7 @@ export function ChatWindow({
           disabled={!inputText.trim() || isLoading}
           title="Send message"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <line x1="22" y1="2" x2="11" y2="13" />
-            <polygon points="22 2 15 22 11 13 2 9 22 2" />
-          </svg>
+          <LuSend size={18} />
         </button>
       </form>
     </div>

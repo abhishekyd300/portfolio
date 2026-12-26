@@ -1,6 +1,8 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuHouse } from "react-icons/lu";
+import { FaStar } from "react-icons/fa";
 
 export function TestimonialsSection() {
   const testimonials = [
@@ -8,14 +10,18 @@ export function TestimonialsSection() {
       name: "Savitri PG House Team",
       role: "Client / PG Owner",
       rating: 5,
-      icon: "🏠",
+      icon: LuHouse,
       text: "Abhishek developed a highly efficient CRM for our PG management. The system is intuitive, handles our rent tracking seamlessly, and has greatly reduced our manual workload. Highly recommended for custom business solutions!",
     },
   ];
 
-  const stars = (count) => Array.from({ length: count }, (_, i) => (
-    <span key={i} style={{ color: "var(--accent-color)", fontSize: 14 }}>★</span>
-  ));
+  const stars = (count) => (
+    <div style={{ display: "inline-flex", gap: 4 }}>
+      {Array.from({ length: count }, (_, i) => (
+        <FaStar key={i} size={15} color="var(--accent-color)" />
+      ))}
+    </div>
+  );
 
   return (
     <section id="testimonials" style={{ padding: "100px clamp(1rem, 5vw, 4rem)", maxWidth: 1200, margin: "0 auto" }}>
@@ -66,10 +72,10 @@ export function TestimonialsSection() {
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    fontSize: 24,
+                    color: "var(--accent-color)",
                     border: "1px solid rgba(245, 212, 66, 0.2)"
                   }}>
-                    {t.icon}
+                    {React.createElement(t.icon, { size: 22, strokeWidth: 1.8 })}
                   </div>
                 ) : (
                   <img src={t.avatar} alt={t.name} style={{ width: 48, height: 48, borderRadius: "50%", objectFit: "cover", border: "2px solid var(--card-bg)" }} />

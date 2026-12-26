@@ -3,6 +3,7 @@ import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
 import { ICONS } from "./Icons";
 import { skillCategories } from "../data/skills";
+import { LuCodeXml } from "react-icons/lu";
 
 function SkillChip({ item, color }) {
   const [hovered, setHovered] = useState(false);
@@ -43,7 +44,7 @@ function SkillChip({ item, color }) {
           transform: hovered ? "scale(1.1)" : "none",
         }}
       >
-        {Icon ? <Icon /> : <span style={{ fontSize: 32 }}>💻</span>}
+        {Icon ? <Icon /> : <LuCodeXml size={32} color="var(--accent-color)" />}
       </div>
       <span
         style={{

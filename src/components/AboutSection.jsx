@@ -1,13 +1,14 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuLightbulb, LuRocket, LuCloud, LuHandshake } from "react-icons/lu";
 
 export function AboutSection() {
   const traits = [
-    { icon: "💡", label: "Problem Solver", desc: "300+ DSA problems on LeetCode" },
-    { icon: "🚀", label: "Full-Stack Dev", desc: "MERN stack end-to-end" },
-    { icon: "☁️", label: "Cloud Certified", desc: "AWS Cloud Practitioner" },
-    { icon: "🤝", label: "Team Player", desc: "Public speaking & leadership" }
+    { icon: LuLightbulb, label: "Problem Solver", desc: "300+ DSA problems on LeetCode" },
+    { icon: LuRocket, label: "Full-Stack Dev", desc: "MERN stack end-to-end" },
+    { icon: LuCloud, label: "Cloud Certified", desc: "AWS Cloud Practitioner" },
+    { icon: LuHandshake, label: "Team Player", desc: "Public speaking & leadership" }
   ];
 
   return (
@@ -88,7 +89,9 @@ export function AboutSection() {
             </p>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 20 }}>
-              {traits.map((t) => (
+              {traits.map((t) => {
+                const TraitIcon = t.icon;
+                return (
                 <div
                   key={t.label}
                   style={{
@@ -109,11 +112,14 @@ export function AboutSection() {
                     e.currentTarget.style.background = "var(--card-bg)";
                   }}
                 >
-                  <div style={{ fontSize: 28, marginBottom: 12 }}>{t.icon}</div>
+                  <div style={{ marginBottom: 12, color: "var(--accent-color)", display: "flex", alignItems: "center" }}>
+                    <TraitIcon size={28} strokeWidth={1.8} />
+                  </div>
                   <div style={{ color: "#fff", fontSize: 16, fontWeight: 700, marginBottom: 4 }}>{t.label}</div>
                   <div style={{ color: "rgba(255, 255, 255, 0.5)", fontSize: 13, lineHeight: 1.5 }}>{t.desc}</div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </FadeIn>

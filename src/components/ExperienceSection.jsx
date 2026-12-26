@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuHouse, LuBuilding2, LuFileText, LuX } from "react-icons/lu";
 
 export function ExperienceSection() {
   const [selectedPdf, setSelectedPdf] = useState(null);
@@ -12,7 +13,7 @@ export function ExperienceSection() {
       type: "Freelancing",
       location: "Remote",
       color: "var(--accent-color)",
-      icon: "🏠",
+      icon: LuHouse,
       pdfUrl: null,
       highlights: [
         "Developing a specialized Rent Management CRM for an Indian PG owner as a lead freelancer.",
@@ -31,7 +32,7 @@ export function ExperienceSection() {
       candidateId: "SYN/J2/IP1172",
       offerLetterDate: "05 June 2026",
       color: "var(--accent-color)",
-      icon: "🏢",
+      icon: LuBuilding2,
       pdfUrl: "/Abhishek Yadav_Offer_Letter.pdf",
       highlights: [
         "Selected for the Web Development and Designing fellowship program at Synent Technologies.",
@@ -102,10 +103,10 @@ export function ExperienceSection() {
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      fontSize: 24,
+                      color: "var(--accent-color)",
                       border: "1px solid rgba(245, 212, 66, 0.2)"
                     }}>
-                      {exp.icon}
+                      {React.createElement(exp.icon, { size: 24, strokeWidth: 1.8 })}
                     </div>
                     <div>
                       <h3
@@ -214,12 +215,7 @@ export function ExperienceSection() {
                       e.currentTarget.style.boxShadow = "none";
                     }}
                   >
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                      <line x1="16" y1="13" x2="8" y2="13" />
-                      <line x1="16" y1="17" x2="8" y2="17" />
-                    </svg>
+                    <LuFileText size={20} strokeWidth={2.5} />
                     View Offer Letter
                   </button>
                   <span style={{ fontSize: 13, color: "var(--text-secondary)", fontWeight: 500 }}>
@@ -290,11 +286,10 @@ export function ExperienceSection() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  cursor: "pointer",
-                  fontSize: 18
+                  cursor: "pointer"
                 }}
               >
-                ✕
+                <LuX size={18} strokeWidth={2.5} />
               </button>
             </div>
 

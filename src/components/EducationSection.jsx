@@ -1,6 +1,7 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuGraduationCap, LuCalendar } from "react-icons/lu";
 
 export function EducationSection() {
   const edu = [
@@ -11,7 +12,7 @@ export function EducationSection() {
       cgpa: "7.85",
       status: "Ongoing",
       color: "var(--accent-color)",
-      logo: "🎓",
+      logo: LuGraduationCap,
       highlights: ["MERN Stack Development", "Data Structures & Algorithms", "Cloud Computing", "Database Management"],
     },
   ];
@@ -72,11 +73,11 @@ export function EducationSection() {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: 32,
+                        color: "var(--accent-color)",
                         flexShrink: 0
                       }}
                     >
-                      {e.logo}
+                      {React.createElement(e.logo, { size: 32, strokeWidth: 1.8 })}
                     </div>
                     <div>
                       <h3
@@ -103,10 +104,13 @@ export function EducationSection() {
                         borderRadius: 10,
                         padding: "6px 14px",
                         fontSize: 13,
-                        fontWeight: 600
+                        fontWeight: 600,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 6
                       }}
                     >
-                      📅 {e.period}
+                      <LuCalendar size={14} strokeWidth={2} /> {e.period}
                     </span>
                     <span
                       style={{
@@ -129,10 +133,23 @@ export function EducationSection() {
                         borderRadius: 10,
                         padding: "6px 14px",
                         fontSize: 13,
-                        fontWeight: 700
+                        fontWeight: 700,
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: 7
                       }}
                     >
-                      ● {e.status}
+                      <span
+                        style={{
+                          width: 7,
+                          height: 7,
+                          borderRadius: "50%",
+                          background: "#4ade80",
+                          boxShadow: "0 0 8px #4ade80",
+                          display: "inline-block"
+                        }}
+                      />
+                      {e.status}
                     </span>
                   </div>
                 </div>

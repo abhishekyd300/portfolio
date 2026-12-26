@@ -42,10 +42,23 @@ export function ProjectsSection() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 80,
+                color: p.color,
                 borderBottom: "1px solid var(--card-border)"
               }}>
-                {p.icon}
+                {p.image ? (
+                  <img
+                    src={p.image}
+                    alt={`${p.title} logo`}
+                    style={{
+                      width: 112,
+                      height: 112,
+                      objectFit: "contain",
+                      filter: "drop-shadow(0 12px 24px rgba(0,0,0,0.4))",
+                    }}
+                  />
+                ) : (
+                  React.createElement(p.icon, { size: 72, strokeWidth: 1.5 })
+                )}
               </div>
 
               {/* Project Content */}

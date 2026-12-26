@@ -1,6 +1,7 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuLaptop, LuPalette, LuSettings, LuSmartphone, LuZap, LuArrowRight } from "react-icons/lu";
 
 export function ServicesSection({ onServiceSelect }) {
   const services = [
@@ -8,31 +9,31 @@ export function ServicesSection({ onServiceSelect }) {
       id: 1,
       title: "Full Stack Development",
       desc: "End-to-end web applications using MERN stack (MongoDB, Express, React, Node.js) with scalable architecture.",
-      icon: "💻",
+      icon: LuLaptop,
     },
     {
       id: 2,
       title: "Frontend Development",
       desc: "Modern, responsive, and high-performance user interfaces using React, Vite, and advanced CSS techniques.",
-      icon: "🎨",
+      icon: LuPalette,
     },
     {
       id: 3,
       title: "Backend Development",
       desc: "Robust RESTful APIs, database design, authentication systems, and cloud integration with AWS.",
-      icon: "⚙️",
+      icon: LuSettings,
     },
     {
       id: 5,
       title: "Mobile App Development",
       desc: "Cross-platform mobile applications using React Native, Expo, and Firebase for seamless user experiences.",
-      icon: "📱",
+      icon: LuSmartphone,
     },
     {
       id: 4,
       title: "Problem Solving & DSA",
       desc: "Expertise in Data Structures and Algorithms with over 300+ problems solved on LeetCode.",
-      icon: "⚡",
+      icon: LuZap,
     },
   ];
 
@@ -80,7 +81,6 @@ export function ServicesSection({ onServiceSelect }) {
             >
               {/* Icon */}
               <div style={{
-                fontSize: 40,
                 marginBottom: 24,
                 width: 80,
                 height: 80,
@@ -89,9 +89,10 @@ export function ServicesSection({ onServiceSelect }) {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
+                color: "var(--accent-color)",
                 border: "1px solid rgba(245, 212, 66, 0.1)"
               }}>
-                {s.icon}
+                {React.createElement(s.icon, { size: 36, strokeWidth: 1.8 })}
               </div>
 
               <h3 style={{
@@ -127,10 +128,7 @@ export function ServicesSection({ onServiceSelect }) {
               onMouseLeave={(e) => { e.currentTarget.style.gap = '8px'; }}
               >
                 Learn More
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="M12 5l7 7-7 7" />
-                </svg>
+                <LuArrowRight size={18} strokeWidth={2.5} />
               </div>
             </div>
           </FadeIn>

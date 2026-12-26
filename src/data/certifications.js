@@ -1,6 +1,9 @@
+import { FaAws } from "react-icons/fa";
+import { LuCloudCog, LuBrain, LuGlobe, LuChartBar, LuCodeXml } from "react-icons/lu";
+
 /**
  * Certifications data for the Achievements section.
- * Set `badge` to a URL string to display an image, or null for emoji fallback.
+ * Set `badge` to a URL string to display an image, or null for icon fallback.
  */
 export const certifications = [
   {
@@ -9,7 +12,7 @@ export const certifications = [
     issuer: "Amazon Web Services",
     tag: "AWS",
     badge: "/aws-practitioner.png",
-    fallback: "☁️",
+    fallback: FaAws,
     color: "#FF9900",
     glow: "rgba(255,153,0,0.25)",
     link: "/aws-practitioner.png"
@@ -20,7 +23,7 @@ export const certifications = [
     issuer: "Amazon Web Services",
     tag: "AWS",
     badge: "/aws-cloud-foundation.png",
-    fallback: "🏗️",
+    fallback: LuCloudCog,
     color: "#FF9900",
     glow: "rgba(255,153,0,0.25)",
     link: "/aws-cloud-foundation.png"
@@ -31,7 +34,7 @@ export const certifications = [
     issuer: "AI Certification Body",
     tag: "AI",
     badge: "/aifundamentals.png",
-    fallback: "🧠",
+    fallback: LuBrain,
     color: "#60a5fa",
     glow: "rgba(96,165,250,0.25)",
     link: "/aifundamentals.png"
@@ -42,7 +45,7 @@ export const certifications = [
     issuer: "NPTEL",
     tag: "NPTEL",
     badge: "/computer-network.png",
-    fallback: "🌐",
+    fallback: LuGlobe,
     color: "#a78bfa",
     glow: "rgba(167,139,250,0.25)",
     link: "/computer-network.png"
@@ -53,7 +56,7 @@ export const certifications = [
     issuer: "Cisco Networking Academy",
     tag: "Data Analytics",
     badge: "/DataAnalyticsEssentials.png",
-    fallback: "📊",
+    fallback: LuChartBar,
     color: "#34d399",
     glow: "rgba(52,211,153,0.25)",
     link: "/DataAnalyticsEssentials.png"
@@ -64,7 +67,7 @@ export const certifications = [
     issuer: "CodeTantra",
     tag: "Algorithms",
     badge: "/CodeTantra.png",
-    fallback: "💻",
+    fallback: LuCodeXml,
     color: "#fbbf24",
     glow: "rgba(251,191,36,0.25)",
     link: "/CodeTantra.png"

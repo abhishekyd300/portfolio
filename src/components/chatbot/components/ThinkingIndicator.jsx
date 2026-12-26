@@ -12,7 +12,7 @@ export function ThinkingIndicator() {
           <span className="pc-dot"></span>
           <span className="pc-dot"></span>
         </div>
-        <span>Thinking & querying portfolio knowledge...</span>
+        <span>Thinking...</span>
       </div>
     </div>
   );

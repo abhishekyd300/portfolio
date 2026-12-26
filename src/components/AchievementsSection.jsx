@@ -52,7 +52,9 @@ export function AchievementsSection() {
                   borderRadius: "50%"
                 }} />
 
-                <div style={{ fontSize: 36, marginBottom: 16 }}>{a.icon}</div>
+                <div style={{ display: "flex", justifyContent: "center", color: "var(--accent-color)", marginBottom: 16 }}>
+                  {React.createElement(a.icon, { size: 36, strokeWidth: 1.8 })}
+                </div>
                 <div
                   style={{
                     fontSize: 42,

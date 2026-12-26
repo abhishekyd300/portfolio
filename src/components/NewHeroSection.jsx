@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { FadeIn } from "./FadeIn";
+import { SiLeetcode } from "react-icons/si";
+import { FaAws } from "react-icons/fa";
 
 export function NewHeroSection() {
   const [typed, setTyped] = useState("");
@@ -147,9 +149,11 @@ export function NewHeroSection() {
               }}
             >
               {[
-                { value: "300+", label: "LeetCode Solved", icon: "⚡" },
-                { value: "AWS", label: "Certified Cloud", icon: "☁️" },
-              ].map((stat) => (
+                { value: "300+", label: "LeetCode Solved", icon: SiLeetcode, color: "#FFA116" },
+                { value: "AWS", label: "Certified Cloud", icon: FaAws, color: "#FF9900" },
+              ].map((stat) => {
+                const StatIcon = stat.icon;
+                return (
                 <div
                   key={stat.label}
                   style={{
@@ -163,7 +167,9 @@ export function NewHeroSection() {
                     transition: "all 0.3s ease"
                   }}
                 >
-                  <div style={{ fontSize: 28 }}>{stat.icon}</div>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "center", color: stat.color }}>
+                    <StatIcon size={30} />
+                  </div>
                   <div>
                     <div
                       style={{
@@ -180,7 +186,8 @@ export function NewHeroSection() {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Call to action buttons */}

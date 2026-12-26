@@ -62,7 +62,9 @@ export function CertCard({ cert }) {
               justifyContent: "center"
             }}
           >
-            <span style={{ fontSize: 48 }}>{cert.fallback}</span>
+            {typeof cert.fallback === "function"
+              ? React.createElement(cert.fallback, { size: 48, color: cert.color || "var(--accent-color)" })
+              : <span style={{ fontSize: 48 }}>{cert.fallback}</span>}
           </div>
         )}
 

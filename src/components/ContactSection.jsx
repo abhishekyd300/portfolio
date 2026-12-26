@@ -3,6 +3,7 @@ import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
 import { SiGmail } from "react-icons/si";
 import { FaLinkedin, FaGithub } from "react-icons/fa";
+import { LuArrowUpRight } from "react-icons/lu";
 
 export function ContactSection() {
   const handles = [
@@ -112,10 +113,7 @@ export function ContactSection() {
                 gap: 8
               }}>
                 Connect now
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
+                <LuArrowUpRight size={14} strokeWidth={3} />
               </div>
             </a>
           ))}

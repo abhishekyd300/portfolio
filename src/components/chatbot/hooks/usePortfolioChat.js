@@ -135,7 +135,7 @@ export function usePortfolioChat(config = {}) {
           {
             id: 'msg_err_' + Date.now(),
             role: 'assistant',
-            content: `⚠️ Sorry, I encountered an issue connecting to the portfolio assistant: ${err.message}`,
+            content: `Sorry, I encountered an issue connecting to the portfolio assistant: ${err.message}`,
             timestamp: Date.now(),
             isError: true,
           },

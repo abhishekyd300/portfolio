@@ -1,4 +1,16 @@
 import React, { useState } from 'react';
+import {
+  LuArrowUpRight,
+  LuSparkles,
+  LuUser,
+  LuMail,
+  LuMessageSquare,
+  LuCheck,
+  LuX,
+  LuCopy,
+  LuFileText,
+  LuTriangleAlert,
+} from 'react-icons/lu';
 import { ProjectCard } from './ProjectCard.jsx';
 
 /**
@@ -6,7 +18,7 @@ import { ProjectCard } from './ProjectCard.jsx';
  * - Bold (**text**) -> <strong>text</strong>
  * - Italic (*text*) -> <em>text</em>
  * - Code (`code`) -> <code>code</code>
- * - Links ([text](url)) -> <a>text ↗</a>
+ * - Links ([text](url)) -> <a>text <LuArrowUpRight /></a>
  * - Strips any orphaned/unmatched ** so raw asterisks never appear.
  */
 export function parseInline(text, keyPrefix = '') {
@@ -52,7 +64,8 @@ export function parseInline(text, keyPrefix = '') {
             rel="noopener noreferrer"
             className="pc-md-link"
           >
-            {labelMatch[1]} <span style={{ fontSize: '10px' }}>↗</span>
+            {labelMatch[1]}{' '}
+            <LuArrowUpRight size={11} style={{ display: 'inline', verticalAlign: 'middle' }} />
           </a>
         );
       } else {
@@ -67,7 +80,8 @@ export function parseInline(text, keyPrefix = '') {
           rel="noopener noreferrer"
           className="pc-md-link"
         >
-          {token} <span style={{ fontSize: '10px' }}>↗</span>
+          {token}{' '}
+          <LuArrowUpRight size={11} style={{ display: 'inline', verticalAlign: 'middle' }} />
         </a>
       );
     } else if (token.startsWith('*') && token.endsWith('*')) {
@@ -162,7 +176,9 @@ export function renderFormattedContent(text) {
           {currentList.map((item, idx) => (
             <div key={idx} className="pc-list-item">
               {item.type === 'bullet' ? (
-                <span className="pc-bullet">✦</span>
+                <span className="pc-bullet">
+                  <LuSparkles size={11} />
+                </span>
               ) : (
                 <span className="pc-num-badge">{item.num}</span>
               )}
@@ -241,10 +257,7 @@ export function ContactDraftCard({ draft, onAction }) {
       <div className="pc-contact-card-body">
         <div className="pc-contact-field">
           <span className="pc-contact-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
+            <LuUser size={12} strokeWidth={2.5} />
             Sender
           </span>
           <span className="pc-contact-val pc-contact-bold">{draft.name}</span>
@@ -252,10 +265,7 @@ export function ContactDraftCard({ draft, onAction }) {
 
         <div className="pc-contact-field">
           <span className="pc-contact-label">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <rect x="2" y="4" width="20" height="16" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
+            <LuMail size={12} strokeWidth={2.5} />
             Email
           </span>
           <span className="pc-contact-val pc-contact-email">{draft.email}</span>
@@ -264,9 +274,7 @@ export function ContactDraftCard({ draft, onAction }) {
         {draft.message && (
           <div className="pc-contact-field pc-contact-col">
             <span className="pc-contact-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-              </svg>
+              <LuMessageSquare size={12} strokeWidth={2.5} />
               Message
             </span>
             <div className="pc-contact-quote">{'\u201C'}{draft.message}{'\u201D'}</div>
@@ -280,9 +288,7 @@ export function ContactDraftCard({ draft, onAction }) {
           className="pc-hitl-btn pc-hitl-confirm"
           onClick={() => onAction && onAction('Yes, please send it to Abhishek!')}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <polyline points="20 6 9 17 4 12" />
-          </svg>
+          <LuCheck size={13} strokeWidth={2.5} />
           Confirm & Send
         </button>
         <button
@@ -290,10 +296,7 @@ export function ContactDraftCard({ draft, onAction }) {
           className="pc-hitl-btn pc-hitl-cancel"
           onClick={() => onAction && onAction('No, cancel it')}
         >
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <line x1="18" y1="6" x2="6" y2="18" />
-            <line x1="6" y1="6" x2="18" y2="18" />
-          </svg>
+          <LuX size={13} strokeWidth={2.5} />
           Cancel
         </button>
       </div>
@@ -325,14 +328,9 @@ function CopyButton({ text }) {
       title={copied ? 'Copied to clipboard!' : 'Copy response'}
     >
       {copied ? (
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.5">
-          <polyline points="20 6 9 17 4 12" />
-        </svg>
+        <LuCheck size={12} strokeWidth={2.5} color="#10b981" />
       ) : (
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-        </svg>
+        <LuCopy size={12} />
       )}
       <span>{copied ? 'Copied' : 'Copy'}</span>
     </button>
@@ -367,7 +365,10 @@ export function MessageBubble({ message, onAction }) {
       {!isUser && (
         <div className="pc-msg-header-bar">
           <span className="pc-asst-label">
-            <span className="pc-sparkle">✦</span> DUM-E
+            <span className="pc-sparkle">
+              <LuSparkles size={12} />
+            </span>{' '}
+            DUM-E
           </span>
           <CopyButton text={message.content} />
         </div>
@@ -384,6 +385,11 @@ export function MessageBubble({ message, onAction }) {
               </p>
             )}
           </div>
+        ) : message.isError ? (
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px' }}>
+            <LuTriangleAlert size={16} color="#d97706" style={{ flexShrink: 0, marginTop: '3px' }} />
+            <div>{renderFormattedContent(message.content)}</div>
+          </div>
         ) : (
           renderFormattedContent(message.content)
         )}
@@ -391,7 +397,9 @@ export function MessageBubble({ message, onAction }) {
         {isSentSuccess && (
           <div className="pc-success-card">
             <div className="pc-success-badge">
-              <span className="pc-success-check">✔</span>
+              <span className="pc-success-check">
+                <LuCheck size={11} strokeWidth={3} />
+              </span>
               <span>Delivered directly to Abhishek</span>
             </div>
           </div>
@@ -404,14 +412,16 @@ export function MessageBubble({ message, onAction }) {
               className="pc-hitl-btn pc-hitl-confirm"
               onClick={() => onAction && onAction('Yes, please send it to Abhishek!')}
             >
-              ✔ Confirm & Send
+              <LuCheck size={13} strokeWidth={2.5} />
+              <span>Confirm & Send</span>
             </button>
             <button
               type="button"
               className="pc-hitl-btn pc-hitl-cancel"
               onClick={() => onAction && onAction('No, cancel it')}
             >
-              ✖ Cancel
+              <LuX size={13} strokeWidth={2.5} />
+              <span>Cancel</span>
             </button>
           </div>
         )}
@@ -428,7 +438,8 @@ export function MessageBubble({ message, onAction }) {
           <div className="pc-sources-wrap">
             {message.sources.map((s, idx) => (
               <span key={idx} className="pc-source-chip" title={s.title}>
-                📄 {s.source}
+                <LuFileText size={11} />
+                <span>{s.source}</span>
               </span>
             ))}
           </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { LuArrowUpRight } from 'react-icons/lu';
 
 /**
  * Structured Project Card component.
@@ -33,7 +34,8 @@ export function ProjectCard({ project }) {
             rel="noopener noreferrer"
             className="pc-link-btn"
           >
-            <span>Live Demo</span> ↗
+            <span>Live Demo</span>
+            <LuArrowUpRight size={12} />
           </a>
         )}
         {project.github && (
@@ -43,7 +45,8 @@ export function ProjectCard({ project }) {
             rel="noopener noreferrer"
             className="pc-link-btn"
           >
-            <span>GitHub Code</span> ↗
+            <span>GitHub Code</span>
+            <LuArrowUpRight size={12} />
           </a>
         )}
       </div>

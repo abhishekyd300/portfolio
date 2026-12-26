@@ -1,24 +1,25 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuPhone, LuMail, LuTrendingUp } from "react-icons/lu";
 
 export function WorkflowSection() {
   const steps = [
     {
       id: 1,
-      icon: "📞",
+      icon: LuPhone,
       title: "Send up your project",
       desc: "Continually transition services via best of intellectual capital. Collaboratively visionary convergence via.",
     },
     {
       id: 2,
-      icon: "✉️",
+      icon: LuMail,
       title: "Get it delivered on time",
       desc: "Continually transition services via best of intellectual capital. Collaboratively visionary convergence via.",
     },
     {
       id: 3,
-      icon: "📈",
+      icon: LuTrendingUp,
       title: "Take on more clients",
       desc: "Continually transition services via best of intellectual capital. Collaboratively visionary convergence via.",
     },
@@ -68,11 +69,11 @@ export function WorkflowSection() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  fontSize: 32,
+                  color: "var(--accent-color)",
                   marginBottom: 24,
                 }}
               >
-                {step.icon}
+                {React.createElement(step.icon, { size: 30, strokeWidth: 1.8 })}
               </div>
               <h4 style={{ color: "#fff", fontSize: 18, fontWeight: 700, margin: "0 0 16px" }}>
                 {step.title}

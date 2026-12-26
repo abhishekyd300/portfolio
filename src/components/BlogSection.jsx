@@ -1,6 +1,7 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuArrowLeft, LuArrowRight } from "react-icons/lu";
 
 export function BlogSection() {
   const posts = [
@@ -156,10 +157,7 @@ export function BlogSection() {
         onMouseEnter={(e) => e.currentTarget.style.borderColor = "var(--accent-color)"}
         onMouseLeave={(e) => e.currentTarget.style.borderColor = "var(--card-border)"}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="19" y1="12" x2="5" y2="12" />
-            <polyline points="12 19 5 12 12 5" />
-          </svg>
+          <LuArrowLeft size={20} strokeWidth={2.5} />
         </button>
         <button style={{
           width: 50,
@@ -177,10 +175,7 @@ export function BlogSection() {
         onMouseEnter={(e) => e.currentTarget.style.borderColor = "var(--accent-color)"}
         onMouseLeave={(e) => e.currentTarget.style.borderColor = "var(--card-border)"}
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12" />
-            <polyline points="12 5 19 12 12 19" />
-          </svg>
+          <LuArrowRight size={20} strokeWidth={2.5} />
         </button>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import React from "react";
 import { FadeIn } from "./FadeIn";
 import { SectionHead } from "./SectionHead";
+import { LuCheck } from "react-icons/lu";
 
 export function PricingSection() {
   const pricing = [
@@ -98,8 +99,8 @@ export function PricingSection() {
             <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 12, marginBottom: 30 }}>
               {p.features.map((f) => (
                 <div key={f} style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13, color: "var(--text-secondary)" }}>
-                  <span style={{ width: 16, height: 16, borderRadius: "50%", background: "rgba(245, 212, 66, 0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, fontSize: 10, color: "var(--accent-color)" }}>
-                    ✓
+                  <span style={{ width: 16, height: 16, borderRadius: "50%", background: "rgba(245, 212, 66, 0.1)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "var(--accent-color)" }}>
+                    <LuCheck size={11} strokeWidth={3} />
                   </span>
                   {f}
                 </div>
